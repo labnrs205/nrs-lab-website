@@ -1,0 +1,47 @@
+{
+  "pi": {
+    "name": "Dr. Nitu R. Singh",
+    "role": "Principal Investigator · Scientist D",
+    "bio": "PhD (ACTREC, Navi Mumbai); NPDF (IIT Bombay); DBT-RA (RCB, Faridabad). Pharmacology & Drug Discovery Division, CSIR-IICB, Kolkata.",
+    "email": "nitusingh.iicb@csir.res.in",
+    "photo": "pi.jpg"
+  },
+  "members": [
+    {
+       "name": "Adarsha Mondal",
+      "role": "PhD Scholar",
+      "research": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+      "email": "",
+      "photo": ""
+     
+    },
+    {
+      "name": "Debapriya Banerjee",
+      "role": "PhD Scholar",
+      "research": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+      "email": "",
+      "photo": ""
+    },
+    {
+         "name": "Mona Lisa Bag",
+      "role": "Project Associate",
+      "research": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+      "email": "",
+      "photo": ""
+    },
+    {
+       "name": "Swagata",
+      "role": "Postdoctoral Fellow",
+      "research": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+      "email": "",
+      "photo": ""
+    },
+    {
+      "name": "Hritik Kumar",
+      "role": "Intern (M.Tech, IIT (ISM) Dhanbad)",
+      "research": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+      "email": "hritik.hr02@gmail.com",
+      "photo": "hritik.jpg"
+    }
+  ]
+}

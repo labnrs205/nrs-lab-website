@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NRS Lab | Neurodegenerative Research and Signaling Lab</title>
+  <link rel="icon" type="image/png" href="nrs-logo.png" />
+  <meta name="description" content="Official website of Neurodegenerative Research and Signaling Lab (Lab 205), led by Dr. Nitu R. Singh, Scientist-D." />
+  
+  <!-- Professional Academic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+  <!-- Netlify Identity Widget (Admin Login ke liye) -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand">
+        <img src="nrs-logo.png" alt="NRS Lab Logo" style="height: 44px; width: auto; margin-right: 10px; vertical-align: middle;">
+        <span class="brand-short" id="lab-short-name">NRS Lab</span>
+        <span class="brand-full" id="lab-full-name">Neurodegenerative Research and Signaling Lab</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#home">Home</a>
+        <a href="#research">Research</a>
+        <a href="#people">People</a>
+        <a href="#publications">Publications</a>
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="themeToggle" class="theme-toggle-btn" title="Toggle Dark/Light Mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <p class="hero-tag" id="lab-room">Lab 205 · Principal Investigator: Dr. Nitu R. Singh</p>
+      <h1 id="hero-title">Neurodegenerative Research and Signaling Lab</h1>
+      <p class="hero-desc" id="hero-mission">
+        Investigating molecular signaling pathways, protein aggregation, and therapeutic nanobody/biomaterial approaches for neurodegenerative disorders.
+      </p>
+      <div class="hero-actions">
+        <a href="#research" class="btn btn-primary">Explore Research</a>
+        <a href="#people" class="btn btn-outline">Meet the Team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest News Section -->
+  <section id="news" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">Latest News & Updates</h2>
+      <div id="news-list" class="news-list"></div>
+    </div>
+  </section>
+
+  <!-- Research Section -->
+  <section id="research" class="section">
+    <div class="container">
+      <h2 class="section-title">Research Areas</h2>
+      <p class="section-subtitle">Our lab integrates wet-lab biochemistry, biomaterials, and computational structural biology.</p>
+      <div id="research-grid" class="card-grid"></div>
+    </div>
+  </section>
+
+  <!-- People Section -->
+  <section id="people" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">People</h2>
+      <div class="team-group-wrapper">
+  <img src="team-group.jpg" alt="NRS Lab Team" class="team-group-photo">
+  <p class="team-group-caption">Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB</p>
+</div>
+      <h3 class="subsection-title">Principal Investigator</h3>
+      <div id="pi-container" class="pi-card"></div>
+
+      <h3 class="subsection-title" style="margin-top: 3rem;">Lab Members</h3>
+      <div id="members-grid" class="members-grid"></div>
+    </div>
+  </section>
+
+  <!-- Publications Section -->
+  <section id="publications" class="section">
+    <div class="container">
+      <h2 class="section-title">Selected Publications</h2>
+      <div id="publications-list" class="pub-list"></div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">Contact & Join Us</h2>
+      <div class="contact-box">
+        <p><strong>Lab Address:</strong> <span id="contact-address">Lab 205, Neurodegenerative Research and Signaling Lab</span></p>
+        <p><strong>Email:</strong> <a id="contact-email" href="mailto:contact@example.com">contact@example.com</a></p>
+        <p style="margin-top: 1rem;">Motivated candidates interested in PhD, Post-Doc, Project positions, or Internships are welcome to email Dr. Nitu R. Singh with their CV and a brief statement of research interest.</p>
+      </div>
+    </div>
+  </section>
+<!-- ===== Interactive 3D Protein Viewer Section ===== -->
+<section class="mol-section bg-light">
+  <div class="container">
+    <h2 class="section-title">Interactive 3D Molecular Viewer</h2>
+    <p style="margin-bottom: 10px; opacity: 0.85;">Drag to rotate, scroll to zoom — explore our target protein structures directly in 3D.</p>
+    <div id="mol-container" class="mol-viewer-box"></div>
+    <div class="mol-controls">
+      <button class="mol-btn" onclick="loadPDB('8JLY')">α-Synuclein Nanobody (8JLY)</button>
+      <button class="mol-btn" onclick="loadPDB('6H6B')">α-Synuclein Fibril (6H6B)</button>
+      <button class="mol-btn" onclick="loadPDB('1XQ8')">α-Synuclein Protein (1XQ8)</button>
+    </div>
+        <div class="mol-style-controls">
+      <button class="mol-btn-sm active" onclick="setMolStyle('cartoon', this)">Cartoon</button>
+      <button class="mol-btn-sm" onclick="setMolStyle('surface', this)">Surface</button>
+      <button class="mol-btn-sm" onclick="setMolStyle('stick', this)">Stick</button>
+      <button class="mol-btn-sm" id="spinBtn" onclick="toggleSpin()">⏸ Pause Spin</button>
+      <button class="mol-btn-sm" onclick="resetMolView()">↺ Reset</button>
+    </div>
+  </div>
+</section>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> <span id="footer-lab-name">Neurodegenerative Research and Signaling Lab</span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+<script src="script.js?v=2"></script>
+  <!-- ===== Profile Modal Popup HTML ===== -->
+<div id="profileModal" class="profile-modal-overlay" onclick="if(event.target === this) closeProfile()">
+  <div class="profile-modal-box">
+    <button class="profile-modal-close" onclick="closeProfile()">&times;</button>
+    <h2 id="modalName" style="margin-bottom: 4px;"></h2>
+    <p id="modalRole" class="modal-role"></p>
+    <div id="modalEduWrap">
+      <div class="modal-section-title">Education & Experience</div>
+      <p id="modalEdu" style="line-height: 1.6; color: #374151;"></p>
+    </div>
+    <div id="modalResearchWrap">
+      <div class="modal-section-title">Research Focus</div>
+      <p id="modalResearch" style="line-height: 1.6; color: #374151;"></p>
+    </div>
+    <a id="modalEmail" class="modal-email" href="#"></a>
+  </div>
+</div>
+
+<!-- ===== Interactive Profile & Hero Slideshow Script ===== -->
+<script>
+// 1. Auto-Sliding Hero Background
+const heroSlides = [
+  "hero-bg.png",
+  "hero-bg-2.png",
+  "team-group.jpg"
+];
+let currentSlide = 0;
+const heroEl = document.querySelector(".hero");
+if (heroEl && heroSlides.length > 0) {
+  setInterval(() => {
+    currentSlide = (currentSlide + 1) % heroSlides.length;
+    heroEl.style.setProperty(
+      "background",
+      `linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.85)), url('${heroSlides[currentSlide]}') center/cover no-repeat`,
+      "important"
+    );
+    heroEl.style.setProperty("background-position", "center 20%", "important");
+  }, 4000);
+}
+
+// 2. Clickable Profile Details Data
+const profileDetails = {
+  "Dr. Nitu R. Singh": {
+    role: "Principal Investigator · Senior Scientist",
+    edu: "Senior Scientist (2025-present) CSIR-Indian Institute of Chemical Biology, Kolkata · DST INSPIRE Faculty (2024-2025) Regional Centre for Biotechnology, Faridabad · MK Bhan Young Research Fellow (2021-2024) Regional Centre for Biotechnology, Faridabad · DBT-Research Associate (2020-2021) Regional Centre for Biotechnology, Faridabad · National Postdoctoral Fellow (2017-2019) Indian Institute of Technology Bombay, Mumbai · PhD (2015) Advanced Centre for Treatment, Research and Education in Cancer, Navi-Mumbai",
+    research: "Our lab aims to decode and rewire early molecular dysfunctions in neurodegenerative diseases, with a particular focus on the selective vulnerability of neurons. We study how disruptions in intracellular organization, axonal trafficking, and protein homeostasis contribute to disease initiation and progression. Our goal is to identify targetable signaling nodes and develop pharmacological strategies for both therapeutic intervention and early-stage diagnostics. We adopt a chemical biology-driven approach, integrating activity-based probes, quantitative mass spectrometry, high-resolution imaging, and preclinical evaluations to dissect and modulate disease-relevant protein networks. Key Research Interests: (1) Investigating how axonal transport defects contribute to neurodegeneration in Parkinson’s and Alzheimer’s disease, and evaluating pharmacological strategies to restore neuronal function. (2) Evaluating the mechanism of drug action and treatment response in preclinical models. (3) Exploring the role of biomolecular condensates at synapses and how their composition and organization are altered under disease conditions. (4) Applying proximity labeling and mass spectrometry to map dynamic protein interaction networks and post-translational modifications. (5) Using quantitative proteomics to identify early molecular signatures and develop diagnostic biomarkers.",
+    email: "nitusingh.iicb@csir.res.in"
+  },
+
+  "Swagata": {
+    role: "Postdoctoral Fellow",
+    edu: "CSIR-Indian Institute of Chemical Biology, Kolkata",
+    research: "Neurodegenerative Research and Signaling Lab (Lab 205).",
+    email: ""
+  },
+  "Debapriya Banerjee": {
+    role: "PhD Scholar",
+    edu: "CSIR-Indian Institute of Chemical Biology, Kolkata",
+    research: "Neurodegenerative Research and Signaling Lab (Lab 205).",
+    email: ""
+  },
+  "Adarsha Mondal": {
+    role: "PhD Scholar",
+    edu: "CSIR-Indian Institute of Chemical Biology, Kolkata",
+    research: "Neurodegenerative Research and Signaling Lab (Lab 205).",
+    email: ""
+  },
+  "Mona Lisa Bag": {
+    role: "Project Associate",
+    edu: "CSIR-Indian Institute of Chemical Biology, Kolkata",
+    research: "Neurodegenerative Research and Signaling Lab (Lab 205).",
+    email: ""
+  },
+  "Hritik Kumar": {
+    role: "Intern (M.Tech, IIT (ISM) Dhanbad)",
+    edu: "M.Tech in Pharmaceutical Science & Engineering, IIT (ISM) Dhanbad · B.Pharm, Guru Ghasidas Vishwavidyalaya",
+    research: "Working on computational engineering of therapeutic nanobodies targeting neurodegenerative protein aggregates, alongside the development of biopolymer-based nanoparticle and mucoadhesive hydrogel carrier systems for targeted and oral biologics delivery.",
+    email: "hritik.hr02@gmail.com"
+  },
+};
+
+function openProfile(name) {
+  const data = profileDetails[name];
+  if (!data) return;
+  document.getElementById("modalName").textContent = name;
+  document.getElementById("modalRole").textContent = data.role;
+  document.getElementById("modalEdu").textContent = data.edu;
+  document.getElementById("modalResearch").textContent = data.research;
+  const emailEl = document.getElementById("modalEmail");
+  if (data.email) {
+    emailEl.style.display = "inline-block";
+    emailEl.href = "mailto:" + data.email;
+    emailEl.textContent = "✉ " + data.email;
+  } else {
+    emailEl.style.display = "none";
+  }
+  document.getElementById("profileModal").classList.add("open");
+}
+
+function closeProfile() {
+  document.getElementById("profileModal").classList.remove("open");
+}
+
+// Make PI card & Member cards clickable automatically
+document.addEventListener("click", (e) => {
+  const card = e.target.closest(".pi-card, .member-card");
+  if (!card) return;
+  const heading = card.querySelector("h3, h4, strong");
+  if (heading && profileDetails[heading.textContent.trim()]) {
+    openProfile(heading.textContent.trim());
+  }
+});
+</script>
+
+
+<!-- ===== Ask NRS Lab Chatbot Widget ===== -->
+<button class="chat-fab" onclick="toggleChat()" title="Ask NRS Lab">💬</button>
+<div id="chatWindow" class="chat-window">
+  <div class="chat-header">
+    <span>Ask NRS Lab</span>
+    <span style="cursor:pointer; font-size:18px;" onclick="toggleChat()">&times;</span>
+  </div>
+  <div id="chatBody" class="chat-body">
+    <div class="chat-msg bot">Namaste! Ask me about <b>Dr. Nitu R. Singh</b>, our <b>research</b>, <b>team members</b>, <b>location</b>, or how to <b>apply/join</b> Lab 205.</div>
+  </div>
+  <div class="chat-input-row">
+    <input id="chatInput" type="text" placeholder="Type your question..." onkeypress="if(event.key==='Enter') sendChat()" />
+    <button onclick="sendChat()">Send</button>
+  </div>
+</div>
+
+<script>
+// ===== 1. Dark / Light Mode =====
+const themeBtn = document.getElementById("themeToggle");
+if (themeBtn) {
+  themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+    themeBtn.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+  });
+}
+
+// ===== 2. 3Dmol.js Protein Viewer =====
+let molViewer = null;
+let isSpinning = true;
+let currentStyle = 'cartoon';
+
+function loadPDB(pdbId) {
+  const el = document.getElementById("mol-container");
+  if (!el) return;
+  if (typeof $3Dmol === "undefined") {
+    el.innerHTML = "<p style='color:#fff; padding-top:180px; font-family:sans-serif;'>3D Engine loading...</p>";
+    setTimeout(() => loadPDB(pdbId), 800);
+    return;
+  }
+
+  el.innerHTML = "<p style='color:#fff; padding-top:180px; font-family:sans-serif;'>Loading " + pdbId + " 3D structure...</p>";
+
+  fetch("https://files.rcsb.org/download/" + pdbId + ".pdb")
+    .then(res => {
+      if (!res.ok) throw new Error("PDB fetch failed");
+      return res.text();
+    })
+    .then(pdbData => {
+      el.innerHTML = "";
+      molViewer = $3Dmol.createViewer(el, { backgroundColor: "#000000" });
+      molViewer.addModel(pdbData, "pdb");
+      applyMolStyle(currentStyle);
+      molViewer.zoomTo();
+      molViewer.render();
+      if (isSpinning) molViewer.spin("y", 0.5);
+    })
+    .catch(err => {
+      el.innerHTML = "<p style='color:#fca5a5; padding-top:180px; font-family:sans-serif;'>Could not load " + pdbId + ". Please click again.</p>";
+      console.error(err);
+    });
+}
+
+function applyMolStyle(style) {
+  if (!molViewer) return;
+  molViewer.removeAllSurfaces();
+  molViewer.setStyle({}, {});
+  if (style === 'cartoon') {
+    molViewer.setStyle({}, { cartoon: { color: "spectrum" } });
+  } else if (style === 'stick') {
+    molViewer.setStyle({}, { stick: { colorscheme: "Jmol", radius: 0.15 } });
+  } else if (style === 'surface') {
+    molViewer.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.6 } });
+    molViewer.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.75, color: "white" });
+  }
+  molViewer.render();
+}
+
+function setMolStyle(style, btn) {
+  currentStyle = style;
+  document.querySelectorAll('.mol-style-controls .mol-btn-sm').forEach(b => {
+    if (b.id !== 'spinBtn' && b.textContent.indexOf('Reset') === -1) b.classList.remove('active');
+  });
+  if (btn) btn.classList.add('active');
+  applyMolStyle(style);
+}
+
+function toggleSpin() {
+  if (!molViewer) return;
+  isSpinning = !isSpinning;
+  molViewer.spin(isSpinning ? "y" : false, 0.5);
+  const btn = document.getElementById("spinBtn");
+  if (btn) btn.textContent = isSpinning ? "⏸ Pause Spin" : "▶ Play Spin";
+}
+
+function resetMolView() {
+  if (!molViewer) return;
+  molViewer.zoomTo();
+  molViewer.render();
+}
+
+// ===== Animated Molecular Network Background (Hero Section) =====
+function initMolecularNetwork() {
+const hero = document.querySelector("header");
+  if (!hero || document.getElementById("mol-net-canvas")) return;
+  const canvas = document.createElement("canvas");
+  canvas.id = "mol-net-canvas";
+  hero.style.position = "relative";
+  hero.style.overflow = "hidden";
+  hero.insertBefore(canvas, hero.firstChild);
+
+  const ctx = canvas.getContext("2d");
+  let w, h, nodes = [];
+  const count = 45;
+
+  function resize() {
+    w = canvas.width = hero.offsetWidth || window.innerWidth;
+    h = canvas.height = hero.offsetHeight || 400;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  for (let i = 0; i < count; i++) {
+    nodes.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      r: Math.random() * 2.2 + 1.2
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx; a.y += a.vy;
+      if (a.x < 0 || a.x > w) a.vx *= -1;
+      if (a.y < 0 || a.y > h) a.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(128, 0, 32, 0.35)";
+      ctx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < 110) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(128, 0, 32, ${(1 - dist / 110) * 0.22})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ===== Smooth Scroll Reveal =====
+function initScrollReveal() {
+  const sections = document.querySelectorAll("section");
+  sections.forEach(s => s.classList.add("reveal-section"));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add("visible");
+    });
+  }, { threshold: 0.12 });
+  sections.forEach(s => observer.observe(s));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(() => loadPDB("8JLY"), 500);
+  initMolecularNetwork();
+  initScrollReveal();
+});
+// ===== 3. Ask NRS Lab Chatbot =====
+function toggleChat() {
+  document.getElementById("chatWindow").classList.toggle("open");
+}
+
+function getBotReply(q) {
+  q = q.toLowerCase();
+  if (q.includes("pi") || q.includes("nitu") || q.includes("mam") || q.includes("ma'am") || q.includes("head")) {
+    return "<b>Dr. Nitu R. Singh</b> (Scientist D) is the Principal Investigator of NRS Lab (Lab 205), Pharmacology & Drug Discovery Division, CSIR-IICB, Kolkata. Email: <b>nitusingh.iicb@csir.res.in</b>";
+  }
+  if (q.includes("apply") || q.includes("join") || q.includes("intern") || q.includes("phd") || q.includes("postdoc")) {
+    return "Motivated candidates for PhD, Post-Doc, Project positions, or Internships can email their CV and a brief research statement to <b>nitusingh.iicb@csir.res.in</b>.";
+  }
+  if (q.includes("address") || q.includes("where") || q.includes("location") || q.includes("iicb")) {
+    return "Lab 205, Pharmacology & Drug Discovery Division, CSIR-Indian Institute of Chemical Biology (CSIR-IICB), 4 Raja S. C. Mullick Road, Jadavpur, Kolkata – 700032.";
+  }
+  if (q.includes("team") || q.includes("member") || q.includes("people") || q.includes("student")) {
+    return "Our team includes Dr. Nitu R. Singh (PI), Swagata (Postdoc), Debapriya Banerjee & Adarsh Mondal (PhD Scholars), Mona Lisa Bag (Project Associate), and Hritik Kumar (Intern, IIT ISM Dhanbad).";
+  }
+  if (q.includes("research") || q.includes("work") || q.includes("topic")) {
+    return "NRS Lab focuses on chemical biology, activity-based probes, quantitative mass spectrometry, protein aggregation, and neurodegenerative disorders.";
+  }
+  return "Thanks for asking! For specific inquiries, please contact Dr. Nitu R. Singh at <b>nitusingh.iicb@csir.res.in</b> or try asking about <i>PI, team, research, address, or how to apply</i>.";
+}
+
+function sendChat() {
+  const input = document.getElementById("chatInput");
+  const text = input.value.trim();
+  if (!text) return;
+  const body = document.getElementById("chatBody");
+  body.innerHTML += `<div class="chat-msg user">${text}</div>`;
+  input.value = "";
+  setTimeout(() => {
+    body.innerHTML += `<div class="chat-msg bot">${getBotReply(text)}</div>`;
+    body.scrollTop = body.scrollHeight;
+  }, 300);
+}
+</script>
+<script src="special-days.js?v=2"></script>
+</body>
+</html>
