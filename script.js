@@ -71,7 +71,6 @@ async function initWebsite() {
           <img src="${m.photo || 'https://via.placeholder.com/120?text=Member'}" alt="${m.name}" class="member-photo" />
           <h4>${m.name}</h4>
           <span class="role-badge">${m.role}</span>
-          <p>${m.topic}</p>
         </div>
       `).join('');
     }
